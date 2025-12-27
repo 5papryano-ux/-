@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>حلويات المصطفي</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <img src="logo.png" alt="لوجو" class="logo">
+  <h1>حلويات المصطفي</h1>
+  <p>رز بلبن • حلويات • كيك بيتي طازة</p>
+</header>
+
+<section class="products">
+
+  <!-- منتج -->
+  <div class="product">
+    <img src="https://via.placeholder.com/400x300">
+    <div class="info">
+      <h3>رز بلبن سادة</h3>
+      <p class="price">25 جنيه</p>
+      <button onclick="addToOrder('رز بلبن سادة',25)">أضف للأوردر</button>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="https://via.placeholder.com/400x300">
+    <div class="info">
+      <h3>رز بلبن بالمكسرات</h3>
+      <p class="price">35 جنيه</p>
+      <button onclick="addToOrder('رز بلبن بالمكسرات',35)">أضف للأوردر</button>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="https://via.placeholder.com/400x300">
+    <div class="info">
+      <h3>كيك شوكولاتة</h3>
+      <p class="price">120 جنيه</p>
+      <button onclick="addToOrder('كيك شوكولاتة',120)">أضف للأوردر</button>
+    </div>
+  </div>
+
+</section>
+
+<section class="order-form">
+  <h2>📝 بيانات الطلب</h2>
+  <input id="name" placeholder="الاسم">
+  <input id="address" placeholder="العنوان">
+  <select id="payment">
+    <option>كاش عند الاستلام</option>
+    <option>تحويل فودافون كاش</option>
+  </select>
+  <p class="total">الإجمالي: <span id="total">0</span> جنيه</p>
+</section>
+
+<a class="whatsapp-fixed" href="#" onclick="sendWhatsApp()">💬 إرسال الطلب</a>
+
+<footer>
+  © 2025 حلويات المصطفي
+</footer>
+
+<script>
+let order = [];
+let total = 0;
+
+function addToOrder(name, price){
+  order.push(name + " - " + price + " جنيه");
+  total += price;
+  document.getElementById("total").innerText = total;
+}
+
+function sendWhatsApp(){
+  if(order.length === 0){
+    alert("من فضلك اختر منتجات 🍰");
+    return;
+  }
+
+  let msg = "طلب جديد 🍮\n";
+  msg += "الاسم: " + document.getElementById("name").value + "\n";
+  msg += "العنوان: " + document.getElementById("address").value + "\n";
+  msg += "طريقة الدفع: " + document.getElementById("payment").value + "\n\n";
+
+  order.forEach((item,i)=>{
+    msg += (i+1) + "- " + item + "\n";
+  });
+
+  msg += "\nالإجمالي: " + total + " جنيه";
+
+  let phone = "201154488786"; // ✏️ غيّر رقمك هنا
+  window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg));
+}
+</script>
+
+</body>
+</html>
